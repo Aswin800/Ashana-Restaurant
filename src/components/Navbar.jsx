@@ -86,12 +86,12 @@ function Navbar() {
         <div className="flex items-center justify-between h-14">
           
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className={`p-2 rounded-xl transition-colors duration-300 ${
-              scrolled ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-600 group-hover:bg-brand-500 group-hover:text-white'
-            }`}>
-              <Utensils className="h-6 w-6" />
-            </div>
+          <Link to="/" className="flex items-center gap-3 group">
+            <img 
+              src="/logo.jpg" 
+              alt="Ashana Restaurant Logo" 
+              className="h-10 w-10 rounded-full object-cover border border-brand-500/30 group-hover:scale-105 transition-transform duration-300 shadow-sm"
+            />
             <div className="flex flex-col">
               <span className="font-serif text-2xl font-bold tracking-wide transition-colors duration-300">
                 Ashana

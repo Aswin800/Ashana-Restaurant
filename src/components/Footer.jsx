@@ -12,10 +12,12 @@ function Footer() {
           
           {/* Column 1: Branding & Intro */}
           <div className="flex flex-col space-y-4">
-            <Link to="/" className="flex items-center gap-2 group w-max">
-              <div className="p-2 rounded-xl bg-brand-500 text-white">
-                <Utensils className="h-6 w-6" />
-              </div>
+            <Link to="/" className="flex items-center gap-3 group w-max">
+              <img 
+                src="/logo.jpg" 
+                alt="Ashana Restaurant Logo" 
+                className="h-12 w-12 rounded-full object-cover border border-brand-500/30 group-hover:scale-105 transition-transform duration-300 shadow-sm"
+              />
               <div className="flex flex-col">
                 <span className="font-serif text-2xl font-bold tracking-wide text-white">
                   Ashana
