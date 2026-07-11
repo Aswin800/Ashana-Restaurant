@@ -6,11 +6,8 @@ import { Clock, CheckCircle, ShieldAlert, ChefHat, CookingPot, Compass, HeartHan
 
 // Initialize Socket.io Client
 const getSocketUrl = () => {
-  const { protocol, hostname, port } = window.location;
-  if (port) {
-    return `${protocol}//${hostname}:5000`;
-  }
-  return `${protocol}//${hostname}`;
+  const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  return apiUrl.replace(/\/api$/, '');
 };
 const socket = io(getSocketUrl())
 
