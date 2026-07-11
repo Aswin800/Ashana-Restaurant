@@ -2,6 +2,10 @@ import axios from 'axios';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
+if (API_BASE_URL.includes('localhost') && window.location.hostname !== 'localhost') {
+  console.warn("WARNING: The frontend is deployed, but API_BASE_URL is pointing to localhost! Please configure VITE_API_BASE_URL in Vercel settings.");
+}
+
 // Create Axios Instance
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
