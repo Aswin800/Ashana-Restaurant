@@ -1,0 +1,74 @@
+[
+  {
+    "_id": "mock_id_2lgcwyjg7",
+    "createdAt": "2026-07-05T15:31:40.022Z",
+    "updatedAt": "2026-07-05T15:31:40.022Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "CREATE_TABLE",
+    "details": "Created new table #99 with capacity of 12 seats"
+  },
+  {
+    "_id": "mock_id_r9383di5p",
+    "createdAt": "2026-07-05T15:31:40.028Z",
+    "updatedAt": "2026-07-05T15:31:40.028Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "RESOLVE_TICKET",
+    "details": "Set status of ticket ID: mock_id_9phgpqes6 (\"Table Reservation Payment Query\") to: Resolved"
+  },
+  {
+    "_id": "mock_id_vzs4f1zpg",
+    "createdAt": "2026-07-05T15:33:20.303Z",
+    "updatedAt": "2026-07-05T15:33:20.303Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "RESOLVE_TICKET",
+    "details": "Set status of ticket ID: mock_id_dtcnto33z (\"Table Reservation Payment Query\") to: Resolved"
+  },
+  {
+    "_id": "mock_id_wyeez2x3g",
+    "createdAt": "2026-07-05T15:34:27.745Z",
+    "updatedAt": "2026-07-05T15:34:27.745Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "CREATE_TABLE",
+    "details": "Created new table #382 with capacity of 12 seats"
+  },
+  {
+    "_id": "mock_id_8iuwg005t",
+    "createdAt": "2026-07-05T15:34:27.750Z",
+    "updatedAt": "2026-07-05T15:34:27.750Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "RESOLVE_TICKET",
+    "details": "Set status of ticket ID: mock_id_cied0fhbg (\"Table Reservation Payment Query\") to: Resolved"
+  },
+  {
+    "_id": "mock_id_z9h8kshr9",
+    "createdAt": "2026-07-05T15:35:45.661Z",
+    "updatedAt": "2026-07-05T15:35:45.661Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "CREATE_TABLE",
+    "details": "Created new table #541 with capacity of 12 seats"
+  },
+  {
+    "_id": "mock_id_8aukbwcat",
+    "createdAt": "2026-07-05T15:35:45.674Z",
+    "updatedAt": "2026-07-05T15:35:45.674Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "RESOLVE_TICKET",
+    "details": "Set status of ticket ID: mock_id_zd4s1k94z (\"Table Reservation Payment Query\") to: Resolved"
+  },
+  {
+    "_id": "mock_id_z475xgbp0",
+    "createdAt": "2026-07-05T15:40:37.516Z",
+    "updatedAt": "2026-07-05T15:40:37.516Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "CREATE_TABLE",
+    "details": "Created new table #286 with capacity of 12 seats"
+  },
+  {
+    "_id": "mock_id_rz92lcn7m",
+    "createdAt": "2026-07-05T15:40:37.533Z",
+    "updatedAt": "2026-07-05T15:40:37.533Z",
+    "admin": "mock_id_4ucdjtqkj",
+    "action": "RESOLVE_TICKET",
+    "details": "Set status of ticket ID: mock_id_isvrodxma (\"Table Reservation Payment Query\") to: Resolved"
+  }
+]

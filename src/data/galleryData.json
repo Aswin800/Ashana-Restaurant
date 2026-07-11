@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Grand Entrance",
+    "imageUrl": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=800",
+    "description": "A warm welcome awaits you at the entrance of Ashana.",
+    "category": "Restaurant Exterior"
+  },
+  {
+    "title": "Front Facade",
+    "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800",
+    "description": "Our beautifully illuminated restaurant exterior view.",
+    "category": "Restaurant Exterior"
+  },
+  {
+    "title": "Ashana at Night",
+    "imageUrl": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800",
+    "description": "Stunning night illumination showcasing our classical heritage facade.",
+    "category": "Restaurant Exterior"
+  },
+  {
+    "title": "Fine Dining Area",
+    "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
+    "description": "Elegant table layouts with warm lighting for intimate dining.",
+    "category": "Restaurant Interior"
+  },
+  {
+    "title": "Family Dining Room",
+    "imageUrl": "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=800",
+    "description": "Comfortable and spacious seating tailored for family gatherings.",
+    "category": "Restaurant Interior"
+  },
+  {
+    "title": "Private Dining Suite",
+    "imageUrl": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
+    "description": "Exclusive private dining lounge for business lunches and private events.",
+    "category": "Restaurant Interior"
+  },
+  {
+    "title": "Cozy Seating Corner",
+    "imageUrl": "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800",
+    "description": "Relaxing corners styled with contemporary Indian aesthetics.",
+    "category": "Restaurant Interior"
+  },
+  {
+    "title": "The Open Kitchen",
+    "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800",
+    "description": "Watch our expert chefs craft authentic recipes in real time.",
+    "category": "Kitchen"
+  },
+  {
+    "title": "Art of Tandoor",
+    "imageUrl": "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=800",
+    "description": "Our head chefs firing up freshly kneaded flatbreads and kebabs.",
+    "category": "Kitchen"
+  },
+  {
+    "title": "Aromatic Spice Curation",
+    "imageUrl": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800",
+    "description": "Hand-selected, authentic whole spices imported from heritage farms.",
+    "category": "Kitchen"
+  },
+  {
+    "title": "Chef Signature Dosa",
+    "imageUrl": "Images/breakfast/masala-dosa.png",
+    "description": "Golden crispy crepe stuffed with tempered potatoes, served with chutneys.",
+    "category": "Signature Dishes"
+  },
+  {
+    "title": "Heritage South Indian Meals",
+    "imageUrl": "Images/lunch/south-indian-meals.png.png",
+    "description": "An elaborate traditional feast containing multiple regional curries, rice, and papad.",
+    "category": "Signature Dishes"
+  },
+  {
+    "title": "Ashana Mini Meals",
+    "imageUrl": "Images/lunch/mini-meals.png.png",
+    "description": "A perfect lunch portion with rice, sambar, rasam, dry subji, and yogurt.",
+    "category": "Signature Dishes"
+  },
+  {
+    "title": "Premium Chicken Biryani",
+    "imageUrl": "Images/lunch/chicken-briyini-png.png",
+    "description": "Fragrant long-grain basmati rice layered with spiced chicken and herbs.",
+    "category": "Signature Dishes"
+  },
+  {
+    "title": "Deluxe Veg Meals",
+    "imageUrl": "Images/lunch/veg-meals-deluxe.png",
+    "description": "A premium vegetarian assortment capturing the authentic tastes of the South.",
+    "category": "Signature Dishes"
+  },
+  {
+    "title": "Elaneer Payasam",
+    "imageUrl": "Images/dessert/elaneer-payasam.png",
+    "description": "Traditional sweet payasam made of fresh tender coconut pulp and thickened milk.",
+    "category": "Desserts"
+  },
+  {
+    "title": "Gulab Jamun",
+    "imageUrl": "Images/sweets/gulab-jamun.png.png",
+    "description": "Warm, soft milk-solid dumplings soaked in aromatic cardamom sugar syrup.",
+    "category": "Desserts"
+  },
+  {
+    "title": "Ashana Filter Coffee",
+    "imageUrl": "Images/drinks/filter-coffee.png.png",
+    "description": "Authentic South Indian chicory coffee frothed in traditional brass tumblers.",
+    "category": "Beverages"
+  },
+  {
+    "title": "Fresh Mango Juice",
+    "imageUrl": "Images/drinks/mango.png.png",
+    "description": "Pure pulp extract of fresh, sweet Alphonso mangoes.",
+    "category": "Beverages"
+  },
+  {
+    "title": "Fresh Lime Soda",
+    "imageUrl": "Images/drinks/fresh-lime-soda.png.png",
+    "description": "Crisp and refreshing carbonated fresh lime beverage.",
+    "category": "Beverages"
+  },
+  {
+    "title": "Exquisite Table Setup",
+    "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800",
+    "description": "Meticulously arranged table settings designed to elevate your dining mood.",
+    "category": "Dining Experience"
+  },
+  {
+    "title": "Joyful Family Gatherings",
+    "imageUrl": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800",
+    "description": "Celebrating milestones and sharing warm stories over curated recipes.",
+    "category": "Dining Experience"
+  },
+  {
+    "title": "Signature Culinary Plating",
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800",
+    "description": "Modern culinary art meets traditional heritage in our food presentation.",
+    "category": "Dining Experience"
+  }
+]

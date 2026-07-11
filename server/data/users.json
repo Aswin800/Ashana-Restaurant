@@ -1,0 +1,92 @@
+[
+  {
+    "_id": "mock_id_4ucdjtqkj",
+    "createdAt": "2026-07-05T15:14:21.014Z",
+    "updatedAt": "2026-07-05T15:14:21.015Z",
+    "name": "Ashana Admin",
+    "email": "admin@ashanakitchen.com",
+    "password": "$2a$10$3j6uRsjIYl.CWGNKOqw8H.bS.mlyxHOSEkldgQUd.d9bl3cnvy40W",
+    "phone": "+91 98765 43210",
+    "role": "admin"
+  },
+  {
+    "_id": "mock_id_rlio26vyd",
+    "createdAt": "2026-07-05T15:20:56.860Z",
+    "updatedAt": "2026-07-05T15:20:56.860Z",
+    "name": "Aswin Kumar",
+    "email": "aswin@example.com",
+    "password": "$2a$10$sS6Gd018ERgepSOENWeI5.nx1.ZQQeUYJltLKLJo8QpY/Z.qusd3q",
+    "phone": "+919876543210",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_u5xwvo1st",
+    "createdAt": "2026-07-05T15:31:11.455Z",
+    "updatedAt": "2026-07-05T15:31:11.531Z",
+    "name": "Updated Customer Name",
+    "email": "customer_crt9o@test.com",
+    "password": "$2a$10$UyAwi/lUWpzeV2cO1X3D3eehQNRmpe/2gNkR3NWGqhOEuYs2qSFWm",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_rhwkv8ffm",
+    "createdAt": "2026-07-05T15:31:39.814Z",
+    "updatedAt": "2026-07-05T15:31:39.903Z",
+    "name": "Updated Customer Name",
+    "email": "customer_0lcz9m@test.com",
+    "password": "$2a$10$do2SX08qy0K2C4tQx3Au8eIN6mfyg0LgsmttY0bn9Az/cTkv3hmse",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_iqgaafdxy",
+    "createdAt": "2026-07-05T15:33:20.125Z",
+    "updatedAt": "2026-07-05T15:33:20.200Z",
+    "name": "Updated Customer Name",
+    "email": "customer_3ffg8@test.com",
+    "password": "$2a$10$IHLE8WFtBSw8xzO.2s9W5OQSN/PD9pmBFWLntqXyIexeb.u13dFq6",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_rm6k2u7vx",
+    "createdAt": "2026-07-05T15:34:27.567Z",
+    "updatedAt": "2026-07-05T15:34:27.644Z",
+    "name": "Updated Customer Name",
+    "email": "customer_u2536c@test.com",
+    "password": "$2a$10$LYl8acmpTQHJUGHSrT4nqe9Bjo4p9hTAKKNOmoqzqYE2vxhbYQ.4m",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_ou2ld8706",
+    "createdAt": "2026-07-05T15:35:45.319Z",
+    "updatedAt": "2026-07-05T15:35:45.403Z",
+    "name": "Updated Customer Name",
+    "email": "customer_pzbpg@test.com",
+    "password": "$2a$10$UeOCVUUemrBkIgRnK4GBLeSHyzfeBDrbv.yMDa5fTG2mrkgwUoDiG",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_tr5bhcg7n",
+    "createdAt": "2026-07-05T15:40:34.258Z",
+    "updatedAt": "2026-07-05T15:40:34.723Z",
+    "name": "Updated Customer Name",
+    "email": "customer_cg6vt@test.com",
+    "password": "$2a$10$M7PUuzx8OlwKnxB/H/ye6ev74gd3JYvCYTvC9KUDTB3FWrnVPLrIy",
+    "phone": "+91 99999 88888",
+    "role": "user"
+  },
+  {
+    "_id": "mock_id_xir70s2jm",
+    "createdAt": "2026-07-06T04:35:33.555Z",
+    "updatedAt": "2026-07-06T04:35:33.555Z",
+    "name": "Aswin kumar ",
+    "email": "aswinkumar170909@gmail.com",
+    "password": "$2a$10$3zoHQQtpuNJHuZ2ErXVGvOfrNZl8k6qrPFWOVofm9mWFj9Mscz4.m",
+    "phone": "+919080151296",
+    "role": "user"
+  }
+]

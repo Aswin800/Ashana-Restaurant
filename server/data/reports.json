@@ -1,0 +1,79 @@
+[
+  {
+    "_id": "mock_id_9phgpqes6",
+    "createdAt": "2026-07-05T15:31:39.916Z",
+    "updatedAt": "2026-07-05T15:31:40.026Z",
+    "user": "mock_id_rhwkv8ffm",
+    "subject": "Table Reservation Payment Query",
+    "category": "Feedback",
+    "description": "The simulated Razorpay window worked flawlessly.",
+    "image": "",
+    "status": "Resolved"
+  },
+  {
+    "_id": "mock_id_dtcnto33z",
+    "createdAt": "2026-07-05T15:33:20.218Z",
+    "updatedAt": "2026-07-05T15:33:20.302Z",
+    "user": "mock_id_iqgaafdxy",
+    "subject": "Table Reservation Payment Query",
+    "category": "Feedback",
+    "description": "The simulated Razorpay window worked flawlessly.",
+    "image": "",
+    "status": "Resolved"
+  },
+  {
+    "_id": "mock_id_cied0fhbg",
+    "createdAt": "2026-07-05T15:34:27.658Z",
+    "updatedAt": "2026-07-05T15:34:27.749Z",
+    "user": "mock_id_rm6k2u7vx",
+    "subject": "Table Reservation Payment Query",
+    "category": "Feedback",
+    "description": "The simulated Razorpay window worked flawlessly.",
+    "image": "",
+    "status": "Resolved"
+  },
+  {
+    "_id": "mock_id_zd4s1k94z",
+    "createdAt": "2026-07-05T15:35:45.472Z",
+    "updatedAt": "2026-07-05T15:35:45.671Z",
+    "user": "mock_id_ou2ld8706",
+    "subject": "Table Reservation Payment Query",
+    "category": "Feedback",
+    "description": "The simulated Razorpay window worked flawlessly.",
+    "image": "",
+    "status": "Resolved"
+  },
+  {
+    "_id": "mock_id_isvrodxma",
+    "createdAt": "2026-07-05T15:40:35.957Z",
+    "updatedAt": "2026-07-05T15:40:37.528Z",
+    "user": "mock_id_tr5bhcg7n",
+    "subject": "Table Reservation Payment Query",
+    "category": "Feedback",
+    "description": "The simulated Razorpay window worked flawlessly.",
+    "image": "",
+    "status": "Resolved"
+  },
+  {
+    "_id": "mock_id_4gtsltxlt",
+    "createdAt": "2026-07-06T04:38:06.062Z",
+    "updatedAt": "2026-07-06T04:38:06.062Z",
+    "user": "mock_id_xir70s2jm",
+    "subject": "food ",
+    "category": "Complaint",
+    "description": "food id not good ",
+    "image": "",
+    "status": "Pending"
+  },
+  {
+    "_id": "mock_id_3x3pvm5fa",
+    "createdAt": "2026-07-06T04:59:11.317Z",
+    "updatedAt": "2026-07-06T04:59:11.317Z",
+    "user": "mock_id_xir70s2jm",
+    "subject": "food ",
+    "category": "Feedback",
+    "description": "food is so good \n",
+    "image": "",
+    "status": "Pending"
+  }
+]
