@@ -326,7 +326,7 @@ function Home() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {featuredDishes.map((dish) => (
-              <div key={dish.id} className="h-full">
+              <div key={dish._id || dish.id} className="h-full">
                 <DishCard dish={dish} />
               </div>
             ))}

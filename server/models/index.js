@@ -57,6 +57,7 @@ const foodItemSchema = new mongoose.Schema({
   type: { type: String, required: true },
   price: { type: Number, required: true },
   image: { type: String },
+  ingredients: [{ type: String }],
   availability: { type: Boolean, default: true }
 }, { timestamps: true });
 

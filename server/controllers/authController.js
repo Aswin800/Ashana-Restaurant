@@ -148,18 +148,22 @@ const loginUser = async (req, res) => {
         await user.save();
 
         // Send Lockout Notification Email
-        await sendEmail({
-          email: user.email,
-          subject: 'Ashana Kitchen - Account Locked Alert',
-          html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
-              <h2 style="color: #dc2626; border-bottom: 2px solid #dc2626; padding-bottom: 10px; margin-bottom: 20px;">Account Locked Alert</h2>
-              <p>Hello ${user.name},</p>
-              <p>Your Ashana Kitchen account has been locked for <strong>${lockoutDuration} minutes</strong> due to 5 consecutive failed login attempts.</p>
-              <p>If this was not you, please reset your password immediately or contact our admin support team.</p>
-            </div>
-          `
-        });
+        try {
+          await sendEmail({
+            email: user.email,
+            subject: 'Ashana Kitchen - Account Locked Alert',
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
+                <h2 style="color: #dc2626; border-bottom: 2px solid #dc2626; padding-bottom: 10px; margin-bottom: 20px;">Account Locked Alert</h2>
+                <p>Hello ${user.name},</p>
+                <p>Your Ashana Kitchen account has been locked for <strong>${lockoutDuration} minutes</strong> due to 5 consecutive failed login attempts.</p>
+                <p>If this was not you, please reset your password immediately or contact our admin support team.</p>
+              </div>
+            `
+          });
+        } catch (emailErr) {
+          console.error('Failed to send account lockout notification email:', emailErr.message);
+        }
 
         return res.status(403).json({
           success: false,
@@ -229,26 +233,30 @@ const loginUser = async (req, res) => {
     });
 
     if (isNewDevice) {
-      await sendEmail({
-        email: user.email,
-        subject: 'Ashana Kitchen - New Device Login Alert',
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
-            <h2 style="color: #cf6e4b; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">New Device Login Alert</h2>
-            <p>Hello ${user.name},</p>
-            <p>A new login has been detected on your account with a device profile we don't recognize:</p>
-            <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
-              <tr><td style="font-weight: bold; padding: 5px 0; width: 140px;">Device Type:</td><td>${deviceType}</td></tr>
-              <tr><td style="font-weight: bold; padding: 5px 0;">OS:</td><td>${os}</td></tr>
-              <tr><td style="font-weight: bold; padding: 5px 0;">Browser:</td><td>${browser}</td></tr>
-              <tr><td style="font-weight: bold; padding: 5px 0;">IP Address:</td><td>${actualIp}</td></tr>
-              <tr><td style="font-weight: bold; padding: 5px 0;">Approx. Location:</td><td>${location}</td></tr>
-              <tr><td style="font-weight: bold; padding: 5px 0;">Time:</td><td>${new Date().toLocaleString()}</td></tr>
-            </table>
-            <p>If this was you, no action is needed. If you do not recognize this activity, please reset your password immediately to protect your account.</p>
-          </div>
-        `
-      });
+      try {
+        await sendEmail({
+          email: user.email,
+          subject: 'Ashana Kitchen - New Device Login Alert',
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
+              <h2 style="color: #cf6e4b; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">New Device Login Alert</h2>
+              <p>Hello ${user.name},</p>
+              <p>A new login has been detected on your account with a device profile we don't recognize:</p>
+              <table style="width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px;">
+                <tr><td style="font-weight: bold; padding: 5px 0; width: 140px;">Device Type:</td><td>${deviceType}</td></tr>
+                <tr><td style="font-weight: bold; padding: 5px 0;">OS:</td><td>${os}</td></tr>
+                <tr><td style="font-weight: bold; padding: 5px 0;">Browser:</td><td>${browser}</td></tr>
+                <tr><td style="font-weight: bold; padding: 5px 0;">IP Address:</td><td>${actualIp}</td></tr>
+                <tr><td style="font-weight: bold; padding: 5px 0;">Approx. Location:</td><td>${location}</td></tr>
+                <tr><td style="font-weight: bold; padding: 5px 0;">Time:</td><td>${new Date().toLocaleString()}</td></tr>
+              </table>
+              <p>If this was you, no action is needed. If you do not recognize this activity, please reset your password immediately to protect your account.</p>
+            </div>
+          `
+        });
+      } catch (emailErr) {
+        console.error('Failed to send new device login notification email:', emailErr.message);
+      }
     }
 
     // Two-Factor Authentication Flow
@@ -259,21 +267,29 @@ const loginUser = async (req, res) => {
       user.twoFactorOtpExpires = Date.now() + 5 * 60 * 1000; // 5 mins
       await user.save();
 
-      await sendEmail({
-        email: user.email,
-        subject: 'Ashana Kitchen - Two-Factor Authentication OTP',
-        html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
-            <h2 style="color: #cf6e4b; text-align: center; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">Two-Factor OTP Verification</h2>
-            <p>Hello ${user.name},</p>
-            <p>Your 6-digit one-time passcode for two-factor authentication log-in is:</p>
-            <div style="text-align: center; margin: 30px 0;">
-              <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #cf6e4b; background-color: #fbeee9; padding: 10px 20px; border-radius: 8px; border: 1px dashed #cf6e4b; font-family: monospace;">${otp}</span>
+      try {
+        await sendEmail({
+          email: user.email,
+          subject: 'Ashana Kitchen - Two-Factor Authentication OTP',
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
+              <h2 style="color: #cf6e4b; text-align: center; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">Two-Factor OTP Verification</h2>
+              <p>Hello ${user.name},</p>
+              <p>Your 6-digit one-time passcode for two-factor authentication log-in is:</p>
+              <div style="text-align: center; margin: 30px 0;">
+                <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #cf6e4b; background-color: #fbeee9; padding: 10px 20px; border-radius: 8px; border: 1px dashed #cf6e4b; font-family: monospace;">${otp}</span>
+              </div>
+              <p>This code is valid for <strong>5 minutes</strong> only.</p>
             </div>
-            <p>This code is valid for <strong>5 minutes</strong> only.</p>
-          </div>
-        `
-      });
+          `
+        });
+      } catch (emailErr) {
+        console.error('Failed to send 2FA OTP email:', emailErr.message);
+        return res.status(500).json({
+          success: false,
+          message: 'Failed to send 2FA OTP code. Please verify SMTP setup or try again later.'
+        });
+      }
 
       return res.status(200).json({
         success: true,
@@ -379,21 +395,29 @@ const resendTwoFactorOtp = async (req, res) => {
     user.twoFactorOtpExpires = Date.now() + 5 * 60 * 1000;
     await user.save();
 
-    await sendEmail({
-      email: user.email,
-      subject: 'Ashana Kitchen - Two-Factor Authentication OTP (Resent)',
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
-          <h2 style="color: #cf6e4b; text-align: center; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">Two-Factor OTP Verification (Resent)</h2>
-          <p>Hello ${user.name},</p>
-          <p>Your new 6-digit one-time passcode is:</p>
-          <div style="text-align: center; margin: 30px 0;">
-            <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #cf6e4b; background-color: #fbeee9; padding: 10px 20px; border-radius: 8px; border: 1px dashed #cf6e4b; font-family: monospace;">${otp}</span>
+    try {
+      await sendEmail({
+        email: user.email,
+        subject: 'Ashana Kitchen - Two-Factor Authentication OTP (Resent)',
+        html: `
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 25px; border: 1px solid #e7e5e4; border-radius: 12px; background-color: #fafaf9;">
+            <h2 style="color: #cf6e4b; text-align: center; border-bottom: 2px solid #cf6e4b; padding-bottom: 10px; margin-bottom: 20px;">Two-Factor OTP Verification (Resent)</h2>
+            <p>Hello ${user.name},</p>
+            <p>Your new 6-digit one-time passcode is:</p>
+            <div style="text-align: center; margin: 30px 0;">
+              <span style="font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #cf6e4b; background-color: #fbeee9; padding: 10px 20px; border-radius: 8px; border: 1px dashed #cf6e4b; font-family: monospace;">${otp}</span>
+            </div>
+            <p>This code is valid for <strong>5 minutes</strong> only.</p>
           </div>
-          <p>This code is valid for <strong>5 minutes</strong> only.</p>
-        </div>
-      `
-    });
+        `
+      });
+    } catch (emailErr) {
+      console.error('Failed to resend 2FA OTP email:', emailErr.message);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to resend 2FA OTP code. Please verify SMTP setup or try again later.'
+      });
+    }
 
     res.status(200).json({ success: true, message: 'A new 2FA code has been sent to your email.' });
   } catch (error) {

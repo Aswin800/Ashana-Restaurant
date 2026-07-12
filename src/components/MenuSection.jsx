@@ -54,7 +54,7 @@ function MenuSection({ pageCategory, title, subtitle, bannerImage }) {
       result = result.filter(d => 
         d.name.toLowerCase().includes(q) || 
         d.description.toLowerCase().includes(q) ||
-        d.ingredients.some(ing => ing.toLowerCase().includes(q))
+        (d.ingredients && d.ingredients.some(ing => ing.toLowerCase().includes(q)))
       )
     }
 

@@ -6,15 +6,20 @@ const { getIsConnectedToMongo } = require('../config/db');
 // Seeding helper to load initial items from Ashana_Dataset.json
 const seedMenuIfNeeded = async () => {
   const count = await FoodItem.countDocuments();
-  if (count === 0) {
-    console.log('Seeding initial dishes from static JSON dataset...');
+  const missingIngredients = await FoodItem.findOne({ ingredients: { $exists: false } });
+
+  if (count === 0 || missingIngredients) {
+    console.log('Seeding/Re-seeding initial dishes from static JSON dataset...');
     try {
+      if (missingIngredients) {
+        console.log('Detected dishes without ingredients list. Re-seeding database...');
+        await FoodItem.deleteMany({});
+      }
       const filePath = path.join(__dirname, '../../data/Ashana_Dataset.json');
       if (fs.existsSync(filePath)) {
         const fileContent = fs.readFileSync(filePath, 'utf8');
         const rawItems = JSON.parse(fileContent);
         for (const item of rawItems) {
-          // Keep raw data ID if available
           await FoodItem.create({
             name: item.name,
             description: item.description,
@@ -22,6 +27,7 @@ const seedMenuIfNeeded = async () => {
             type: item.type,
             price: item.price,
             image: item.image,
+            ingredients: item.ingredients || [],
             availability: true
           });
         }
@@ -69,7 +75,7 @@ const getMenu = async (req, res) => {
 // @route   POST /api/menu
 // @access  Private/Admin
 const createFoodItem = async (req, res) => {
-  const { name, description, category, type, price, image, availability } = req.body;
+  const { name, description, category, type, price, image, availability, ingredients } = req.body;
 
   if (!name || !description || !category || !type || price === undefined) {
     return res.status(400).json({ success: false, message: 'Please provide name, description, category, type, and price' });
@@ -83,6 +89,7 @@ const createFoodItem = async (req, res) => {
       type,
       price: parseFloat(price),
       image: image || 'Images/placeholder.png',
+      ingredients: Array.isArray(ingredients) ? ingredients : [],
       availability: availability === undefined ? true : availability
     });
 
@@ -106,13 +113,13 @@ const createFoodItem = async (req, res) => {
 // @route   PUT /api/menu/:id
 // @access  Private/Admin
 const updateFoodItem = async (req, res) => {
-  const { name, description, category, type, price, image, availability } = req.body;
+  const { name, description, category, type, price, image, availability, ingredients } = req.body;
   const foodId = req.params.id;
 
   try {
     const originalDish = await FoodItem.findById(foodId);
     if (!originalDish) {
-      return res.status(444).json({ success: false, message: 'Food item not found' });
+      return res.status(404).json({ success: false, message: 'Food item not found' });
     }
 
     const updates = {};
@@ -123,6 +130,7 @@ const updateFoodItem = async (req, res) => {
     if (price !== undefined) updates.price = parseFloat(price);
     if (image) updates.image = image;
     if (availability !== undefined) updates.availability = availability;
+    if (ingredients !== undefined) updates.ingredients = Array.isArray(ingredients) ? ingredients : [];
 
     const dish = await FoodItem.findByIdAndUpdate(foodId, { $set: updates }, { new: true });
 

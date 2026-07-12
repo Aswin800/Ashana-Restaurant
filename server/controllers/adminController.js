@@ -172,7 +172,7 @@ const updateAdminTable = async (req, res) => {
   try {
     const originalTable = await Table.findById(tableId);
     if (!originalTable) {
-      return res.status(444).json({ success: false, message: 'Table layout not found' });
+      return res.status(404).json({ success: false, message: 'Table layout not found' });
     }
 
     const updates = {};
@@ -335,11 +335,15 @@ const approvePayment = async (req, res) => {
         <p>Receipt attachment and SMS notification have been dispatched to the customer.</p>
       </div>
     `;
-    await sendEmail({
-      email: ownerEmail,
-      subject: `CONFIRMED: Payment Received for Booking ${booking.bookingId}`,
-      html: notifyHtml
-    });
+    try {
+      await sendEmail({
+        email: ownerEmail,
+        subject: `CONFIRMED: Payment Received for Booking ${booking.bookingId}`,
+        html: notifyHtml
+      });
+    } catch (emailErr) {
+      console.error('Failed to send payment confirmation receipt email to owner:', emailErr.message);
+    }
 
     res.status(200).json({ success: true, message: 'Payment successfully approved and booking confirmed!', booking });
   } catch (error) {

@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 // const dns = require('dns');
 // try {
 //   dns.setServers(['8.8.8.8', '1.1.1.1']);
@@ -76,35 +76,6 @@ const seedDefaultData = async () => {
 
 // Start Server Setup
 const startServer = async () => {
-  // Connect to Database
-  await connectDB();
-
-  // Validate loaded UPI ID
-  console.log(`[Config Verification] Loaded RESTAURANT_UPI_ID: "${process.env.RESTAURANT_UPI_ID}"`);
-
-  // Seed initial Admin data
-  await seedDefaultData();
-
-  // Run database image path corrections
-  try {
-    console.log('[Migration] Verifying image mappings in MongoDB...');
-    const result1 = await FoodItem.updateMany(
-      { image: 'Images/lunch/south-indian-meals.png' },
-      { $set: { image: 'Images/lunch/south-indian-meals.png.png' } }
-    );
-    const result2 = await FoodItem.updateMany(
-      { image: 'Images/lunch/mini-meals.png' },
-      { $set: { image: 'Images/lunch/mini-meals.png.png' } }
-    );
-    const result3 = await FoodItem.updateMany(
-      { image: 'Images/lunch/veg-meals-deluxe.png' },
-      { $set: { image: 'Images/lunch/mini-meals.png' } }
-    );
-    console.log(`[Migration] Database mapping verification complete. (Updated South Indian Meals: ${result1.modifiedCount || 0}, Mini Meals: ${result2.modifiedCount || 0}, Veg Meals Deluxe: ${result3.modifiedCount || 0})`);
-  } catch (migErr) {
-    console.error('[Migration] Failed to run database image updates:', migErr.message);
-  }
-
   // API Routes Mounting
   app.use('/api/auth', authRoutes);
   app.use('/api/menu', menuRoutes);
@@ -174,13 +145,38 @@ const startServer = async () => {
     });
   });
 
-  // Run daily birthday check on boot
-  checkBirthdaysAndSendEmails();
-  // Scheduled every 24 hours
-  setInterval(checkBirthdaysAndSendEmails, 24 * 60 * 60 * 1000);
-
-  httpServer.listen(PORT, () => {
+  httpServer.listen(PORT, async () => {
     console.log(`Ashana Kitchen Backend Server with Socket.IO running on port ${PORT}`);
+
+    // Connect to Database and Seeding in the background to prevent proxy connection refusals
+    try {
+      await connectDB();
+      console.log(`[Config Verification] Loaded RESTAURANT_UPI_ID: "${process.env.RESTAURANT_UPI_ID}"`);
+      await seedDefaultData();
+
+      // Run database image path corrections
+      console.log('[Migration] Verifying image mappings in MongoDB...');
+      const result1 = await FoodItem.updateMany(
+        { image: 'Images/lunch/south-indian-meals.png' },
+        { $set: { image: 'Images/lunch/south-indian-meals.png.png' } }
+      );
+      const result2 = await FoodItem.updateMany(
+        { image: 'Images/lunch/mini-meals.png' },
+        { $set: { image: 'Images/lunch/mini-meals.png.png' } }
+      );
+      const result3 = await FoodItem.updateMany(
+        { image: 'Images/lunch/veg-meals-deluxe.png' },
+        { $set: { image: 'Images/lunch/mini-meals.png' } }
+      );
+      console.log(`[Migration] Database mapping verification complete. (Updated South Indian Meals: ${result1.modifiedCount || 0}, Mini Meals: ${result2.modifiedCount || 0}, Veg Meals Deluxe: ${result3.modifiedCount || 0})`);
+
+      // Run daily birthday check on boot
+      checkBirthdaysAndSendEmails();
+      // Scheduled every 24 hours
+      setInterval(checkBirthdaysAndSendEmails, 24 * 60 * 60 * 1000);
+    } catch (err) {
+      console.error('Failure during background database initialization:', err.message);
+    }
   });
 };
 

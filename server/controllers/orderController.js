@@ -306,11 +306,15 @@ const verifyOrderPayment = async (req, res) => {
         </div>
       `;
 
-      await sendEmail({
-        email: ownerEmail,
-        subject: `ACTION REQUIRED: Verify Food Order UPI payment for Order ${order.orderId}`,
-        html: htmlMessage
-      });
+      try {
+        await sendEmail({
+          email: ownerEmail,
+          subject: `ACTION REQUIRED: Verify Food Order UPI payment for Order ${order.orderId}`,
+          html: htmlMessage
+        });
+      } catch (emailErr) {
+        console.error('Failed to send food order UPI payment verification email to owner:', emailErr.message);
+      }
 
       res.status(200).json({ success: true, message: 'UTR submitted. Payment verification pending admin approval.', order });
     }

@@ -451,11 +451,15 @@ const verifyPayment = async (req, res) => {
         </div>
       `;
 
-      await sendEmail({
-        email: ownerEmail,
-        subject: `ACTION REQUIRED: Verify UPI payment for Booking ${booking.bookingId}`,
-        html: upiVerifyEmail
-      });
+      try {
+        await sendEmail({
+          email: ownerEmail,
+          subject: `ACTION REQUIRED: Verify UPI payment for Booking ${booking.bookingId}`,
+          html: upiVerifyEmail
+        });
+      } catch (emailErr) {
+        console.error('Failed to send UPI payment verification notification email to owner:', emailErr.message);
+      }
 
       res.status(200).json({
         success: true,
@@ -542,11 +546,15 @@ const cancelBooking = async (req, res) => {
       </div>
     `;
 
-    await sendEmail({
-      email: ownerEmail,
-      subject: `ALERT: Reservation Cancelled - ${booking.bookingId}`,
-      html: cancellationHtml
-    });
+    try {
+      await sendEmail({
+        email: ownerEmail,
+        subject: `ALERT: Reservation Cancelled - ${booking.bookingId}`,
+        html: cancellationHtml
+      });
+    } catch (emailErr) {
+      console.error('Failed to send reservation cancellation email to owner:', emailErr.message);
+    }
 
     res.status(200).json({
       success: true,

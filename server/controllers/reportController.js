@@ -170,7 +170,7 @@ const updateReportStatus = async (req, res) => {
   try {
     const report = await Report.findById(reportId);
     if (!report) {
-      return res.status(444).json({ success: false, message: 'Support ticket not found' });
+      return res.status(404).json({ success: false, message: 'Support ticket not found' });
     }
 
     await Report.findByIdAndUpdate(reportId, { $set: { status } });
