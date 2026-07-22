@@ -214,7 +214,7 @@ const createOrder = async (req, res) => {
     } else {
       // Generate static UPI QR code link
       const upiId = (process.env.RESTAURANT_UPI_ID || 'dodgaming007007@oksbi').trim();
-      const upiUrl = `upi://pay?pa=${upiId}&pn=Ashana%20Kitchen&am=${finalAmount.toFixed(2)}&cu=INR&tn=Ashana%20Kitchen%20Food%20Order%20${orderId}`;
+      const upiUrl = `upi://pay?pa=${upiId}&pn=Ashana Kitchen&am=${finalAmount.toFixed(2)}&cu=INR&tn=Order-${orderId}`;
       console.log(`[UPI QR] Generated Order UPI URI: ${upiUrl}`);
       const qrCodeImage = await QRCode.toDataURL(upiUrl);
 
@@ -291,7 +291,18 @@ const verifyOrderPayment = async (req, res) => {
         return res.status(400).json({ success: false, message: 'Please provide transaction UTR' });
       }
 
-      order.utr = utr;
+      const cleanUtr = utr.trim();
+      if (!/^\d{12}$/.test(cleanUtr)) {
+        return res.status(400).json({ success: false, message: 'UTR must be exactly a 12-digit number.' });
+      }
+
+      // Check for duplicate UTR usage to prevent fraud
+      const existingOrderWithUtr = await Order.findOne({ utr: cleanUtr });
+      if (existingOrderWithUtr) {
+        return res.status(400).json({ success: false, message: 'This UTR has already been submitted for another order.' });
+      }
+
+      order.utr = cleanUtr;
       order.paymentStatus = 'Pending';
       await order.save();
 

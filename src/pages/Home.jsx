@@ -10,25 +10,6 @@ function Home() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const token = localStorage.getItem('ashana_token')
-    const userStr = localStorage.getItem('ashana_user')
-    if (token && userStr) {
-      try {
-        const user = JSON.parse(userStr)
-        if (user.role === 'admin') {
-          navigate('/admin', { replace: true })
-          return
-        } else {
-          navigate('/dashboard', { replace: true })
-          return
-        }
-      } catch (e) {
-        console.error(e)
-      }
-    }
-  }, [navigate])
-
-  useEffect(() => {
     async function loadFeatured() {
       try {
         const allDishes = await getDishes()

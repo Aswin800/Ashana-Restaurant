@@ -173,8 +173,9 @@ function Cart() {
 
   const handleUTRPaymentSubmit = async (e) => {
     e.preventDefault();
-    if (!utrReference.trim()) {
-      setErrorMsg('Please enter the 12-digit transaction UTR number')
+    const cleanUtr = utrReference.trim();
+    if (!/^\d{12}$/.test(cleanUtr)) {
+      setErrorMsg('Please enter a valid 12-digit transaction UTR number (digits only).')
       return
     }
 

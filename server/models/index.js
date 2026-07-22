@@ -44,6 +44,9 @@ const bookingSchema = new mongoose.Schema({
   razorpayPaymentId: { type: String }
 }, { timestamps: true });
 
+bookingSchema.index({ user: 1 });
+bookingSchema.index({ date: 1 });
+
 const tableSchema = new mongoose.Schema({
   tableNumber: { type: Number, required: true, unique: true },
   capacity: { type: Number, required: true },
@@ -119,12 +122,16 @@ const couponSchema = new mongoose.Schema({
   type: { type: String, enum: ['birthday', 'referral', 'general'], default: 'general' }
 }, { timestamps: true });
 
+couponSchema.index({ user: 1 });
+
 const referralSchema = new mongoose.Schema({
   referrer: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   referee: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   status: { type: String, enum: ['pending', 'rewarded'], default: 'pending' },
   rewardValue: { type: Number }
 }, { timestamps: true });
+
+referralSchema.index({ referrer: 1 });
 
 const orderSchema = new mongoose.Schema({
   orderId: { type: String, required: true, unique: true },
@@ -149,6 +156,8 @@ const orderSchema = new mongoose.Schema({
   tableNumber: { type: Number },
   deliveryAddress: { type: String }
 }, { timestamps: true });
+
+orderSchema.index({ user: 1 });
 
 const loginDeviceSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },

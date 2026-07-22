@@ -84,8 +84,9 @@ function Booking() {
   const [copied, setCopied] = useState(false)
 
   const handleUpiPaidSubmit = async () => {
-    if (!utrNumber || utrNumber.trim().length < 6) {
-      setErrorMessage('Please enter a valid transaction UTR reference number (at least 6 digits).')
+    const cleanUtr = utrNumber.trim();
+    if (!/^\d{12}$/.test(cleanUtr)) {
+      setErrorMessage('Please enter a valid 12-digit transaction UTR number (digits only).')
       return
     }
     setLoading(true)

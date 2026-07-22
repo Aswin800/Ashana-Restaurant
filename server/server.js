@@ -1,10 +1,10 @@
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
-// const dns = require('dns');
-// try {
-//   dns.setServers(['8.8.8.8', '1.1.1.1']);
-// } catch (e) {
-//   console.warn('Warning: Could not set custom DNS servers:', e.message);
-// }
+const dns = require('dns');
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch (e) {
+  console.warn('Warning: Could not set custom DNS servers:', e.message);
+}
 const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
@@ -15,6 +15,7 @@ const { connectDB } = require('./config/db');
 const { User, Table, FoodItem } = require('./models/index');
 const { seedSettings } = require('./utils/settings');
 const { checkBirthdaysAndSendEmails } = require('./utils/birthdayChecker');
+const { seedTablesIfNeeded } = require('./controllers/bookingController');
 
 // Import routes
 const authRoutes = require('./routes/authRoutes');
@@ -53,6 +54,9 @@ const seedDefaultData = async () => {
   try {
     // Seed default admin settings
     await seedSettings();
+
+    // Seed default tables
+    await seedTablesIfNeeded();
 
     // 1. Seed admin user if empty
     const adminExists = await User.findOne({ email: 'admin@ashanakitchen.com' });

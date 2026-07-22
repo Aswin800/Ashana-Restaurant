@@ -20,6 +20,24 @@ function Login() {
   const queryParams = new URLSearchParams(location.search)
   const isExpired = queryParams.get('expired') === 'true'
 
+  // Redirect if already logged in
+  useEffect(() => {
+    const token = localStorage.getItem('ashana_token')
+    const userStr = localStorage.getItem('ashana_user')
+    if (token && userStr) {
+      try {
+        const user = JSON.parse(userStr)
+        if (user.role === 'admin') {
+          navigate('/admin', { replace: true })
+        } else {
+          navigate('/dashboard', { replace: true })
+        }
+      } catch (e) {
+        console.error(e)
+      }
+    }
+  }, [navigate])
+
   // Resend OTP cooldown timer
   useEffect(() => {
     let interval = null;

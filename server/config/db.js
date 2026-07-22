@@ -12,6 +12,8 @@ const connectDB = async () => {
   } catch (err) {
     console.error(`Critical Failure: MongoDB connection failed: ${err.message}`);
     console.warn('Backend server will continue running without database connectivity.');
+    isConnectedToMongo = false;
+    throw err;
   }
 };
 

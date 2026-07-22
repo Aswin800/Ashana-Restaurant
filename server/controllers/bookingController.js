@@ -159,7 +159,6 @@ const getAvailableTables = async (req, res) => {
   }
 
   try {
-    await seedTablesIfNeeded();
     const guestCount = parseInt(guests || '1');
 
     // Find all active bookings for this date and time
@@ -201,7 +200,6 @@ const initiateBooking = async (req, res) => {
   }
 
   try {
-    await seedTablesIfNeeded();
     const guestCount = parseInt(guests);
 
     if (isNaN(guestCount) || guestCount <= 0 || guestCount > 10) {
@@ -310,7 +308,7 @@ const initiateBooking = async (req, res) => {
     } else {
       // Dynamic Static UPI QR Generation from dodgaming007007@oksbi
       const upiId = (process.env.RESTAURANT_UPI_ID || 'dodgaming007007@oksbi').trim();
-      const upiUrl = `upi://pay?pa=${upiId}&pn=Ashana%20Kitchen&am=200.00&cu=INR&tn=Ashana%20Kitchen%20Table%20Reservation%20Advance%20${bookingId}`;
+      const upiUrl = `upi://pay?pa=${upiId}&pn=Ashana Kitchen&am=200.00&cu=INR&tn=Booking-${bookingId}`;
       console.log(`[UPI QR] Generated Booking UPI URI: ${upiUrl}`);
       const qrCodeImage = await QRCode.toDataURL(upiUrl);
 
@@ -412,13 +410,18 @@ const verifyPayment = async (req, res) => {
         return res.status(400).json({ success: false, message: 'Please provide the transaction UTR number to verify your payment.' });
       }
 
+      const cleanUtr = utr.trim();
+      if (!/^\d{12}$/.test(cleanUtr)) {
+        return res.status(400).json({ success: false, message: 'UTR must be exactly a 12-digit number.' });
+      }
+
       // Check if this payment or UTR already recorded to prevent duplicate tickets
-      const existingPayment = await Payment.findOne({ signature: utr });
+      const existingPayment = await Payment.findOne({ signature: cleanUtr });
       if (existingPayment) {
         return res.status(400).json({ success: false, message: 'This UTR has already been submitted for audit.' });
       }
 
-      booking.utr = utr;
+      booking.utr = cleanUtr;
       booking.paymentStatus = 'Pending';
       booking.bookingStatus = 'Pending';
       await booking.save();
@@ -477,7 +480,6 @@ const verifyPayment = async (req, res) => {
 // @access  Private
 const getMyBookings = async (req, res) => {
   try {
-    await seedTablesIfNeeded();
     const bookings = await Booking.find({ user: req.user._id })
       .sort({ date: -1, time: -1 })
       .populate('table');
@@ -572,5 +574,6 @@ module.exports = {
   verifyPayment,
   getMyBookings,
   cancelBooking,
-  triggerBookingAlerts
+  triggerBookingAlerts,
+  seedTablesIfNeeded
 };

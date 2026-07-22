@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate, Link } from 'react-router-dom'
 import { register as registerApi } from '../services/api'
@@ -10,6 +10,24 @@ function Register() {
   const [errorMsg, setErrorMsg] = useState('')
   const [successMsg, setSuccessMsg] = useState('')
   const navigate = useNavigate()
+
+  // Redirect if already logged in
+  useEffect(() => {
+    const token = localStorage.getItem('ashana_token')
+    const userStr = localStorage.getItem('ashana_user')
+    if (token && userStr) {
+      try {
+        const user = JSON.parse(userStr)
+        if (user.role === 'admin') {
+          navigate('/admin', { replace: true })
+        } else {
+          navigate('/dashboard', { replace: true })
+        }
+      } catch (e) {
+        console.error(e)
+      }
+    }
+  }, [navigate])
 
   const onSubmit = async (data) => {
     setLoading(true)
